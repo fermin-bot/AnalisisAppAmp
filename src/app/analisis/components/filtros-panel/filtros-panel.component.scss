@@ -1,0 +1,15 @@
+.filtros-card {
+  margin-bottom: 20px;
+}
+
+.filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  padding-top: 16px;
+}
+
+mat-card-actions {
+  padding: 16px;
+  gap: 10px;
+}

@@ -1,0 +1,11 @@
+### Get Analisis Data (All)
+GET http://localhost:17567/api/amp/analisis
+
+### Get Analisis Data (Filtered by Project)
+GET http://localhost:17567/api/amp/analisis?par_codpro=PROJ-001
+
+### Get Analisis Data (Filtered by Date Range)
+GET http://localhost:17567/api/amp/analisis?fechaDesde=2023-01-01&fechaHasta=2023-06-30
+
+### Get Analisis Data (Valid Only)
+GET http://localhost:17567/api/amp/analisis?par_valido=true
