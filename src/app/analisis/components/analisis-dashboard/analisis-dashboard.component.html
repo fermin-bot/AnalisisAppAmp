@@ -4,7 +4,12 @@
   </div>
 
   <!-- Filters -->
-  <app-filtros-panel (filtrosChanged)="onFiltrosChanged($event)"></app-filtros-panel>
+  <app-filtros-panel 
+    [proyectos]="proyectos"
+    [fabricantes]="fabricantes"
+    [usuarios]="usuarios"
+    (filtrosChanged)="onFiltrosChanged($event)">
+  </app-filtros-panel>
 
   <!-- Error Message -->
   <div class="error-alert" *ngIf="error">

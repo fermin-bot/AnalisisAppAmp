@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, OnInit } from '@angular/core';
+import { Component, EventEmitter, Output, OnInit, Input } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FiltrosAnalisis } from '../../models/analisis.model';
 
@@ -9,7 +9,11 @@ import { FiltrosAnalisis } from '../../models/analisis.model';
   styleUrls: ['./filtros-panel.component.scss']
 })
 export class FiltrosPanelComponent implements OnInit {
+  @Input() proyectos: any[] = [];
+  @Input() fabricantes: any[] = [];
+  @Input() usuarios: any[] = [];
   @Output() filtrosChanged = new EventEmitter<FiltrosAnalisis>();
+  
   filtrosForm: FormGroup;
 
   constructor(private fb: FormBuilder) {
@@ -26,8 +30,6 @@ export class FiltrosPanelComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Optional: Emit initial state if needed
-    // this.aplicarFiltros();
   }
 
   aplicarFiltros() {
@@ -37,7 +39,12 @@ export class FiltrosPanelComponent implements OnInit {
     const processed: FiltrosAnalisis = {
       ...rawValue,
       fechaDesde: rawValue.fechaDesde ? this.formatDate(rawValue.fechaDesde) : undefined,
-      fechaHasta: rawValue.fechaHasta ? this.formatDate(rawValue.fechaHasta) : undefined
+      fechaHasta: rawValue.fechaHasta ? this.formatDate(rawValue.fechaHasta) : undefined,
+      // Handle PrimeNG p-select objects {codigo, nombre}
+      par_codpro: rawValue.par_codpro?.codigo || '',
+      par_codfab: rawValue.par_codfab?.codigo || '',
+      par_codusu: rawValue.par_codusu?.codigo || '',
+      par_codtra: rawValue.par_codtra?.codigo || ''
     };
 
     this.filtrosChanged.emit(processed);

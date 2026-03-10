@@ -13,6 +13,12 @@ export class AnalisisDashboardComponent implements OnInit {
   data: RegistroAnalisis[] = [];
   loading: boolean = false;
   error: string | null = null;
+  
+  // Catalogos
+  proyectos: any[] = [];
+  fabricantes: any[] = [];
+  usuarios: any[] = [];
+
   metrics: AnalisisMetrics = {
     totalRegistros: 0,
     totalHoras: 0,
@@ -23,8 +29,17 @@ export class AnalisisDashboardComponent implements OnInit {
   constructor(private analisisService: AnalisisService) {}
 
   ngOnInit(): void {
+    // Load catalogs
+    this.loadCatalogs();
+    
     // Load initial data without filters
     // this.onFiltrosChanged({});
+  }
+
+  loadCatalogs() {
+    this.analisisService.getProyectos().subscribe(data => this.proyectos = data);
+    this.analisisService.getFabricantes().subscribe(data => this.fabricantes = data);
+    this.analisisService.getUsuarios().subscribe(data => this.usuarios = data);
   }
 
   onFiltrosChanged(filtros: FiltrosAnalisis) {

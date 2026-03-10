@@ -7,9 +7,59 @@
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
   padding-top: 16px;
+  align-items: start; /* Align items to top */
 }
 
 mat-card-actions {
   padding: 16px;
   gap: 10px;
+}
+
+.custom-dropdown-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Add margin to align with mat-form-fields which have internal padding/margin */
+  margin-top: 4px; 
+}
+
+/* Styles for PrimeNG Select to match Material Design */
+:host ::ng-deep {
+  .p-select {
+    width: 100%;
+    border-radius: 4px;
+    border-color: rgba(0,0,0,0.38); /* Material outline default color */
+    
+    &:not(.p-disabled):hover {
+      border-color: rgba(0,0,0,0.87); /* Material hover color */
+    }
+    
+    &.p-focus {
+      border-color: #3f51b5; /* Primary color */
+      box-shadow: 0 0 0 1px #3f51b5;
+    }
+
+    .p-select-label {
+      padding: 15px 12px; /* Adjust padding to match Material outline height */
+      font-family: Roboto, "Helvetica Neue", sans-serif;
+      font-size: 16px; /* Match standard input size */
+      line-height: 1.5;
+    }
+    
+    .p-select-dropdown {
+      width: 3rem; /* Adjust dropdown icon width */
+    }
+    
+    .p-placeholder {
+      color: rgba(0,0,0,0.6); /* Placeholder color */
+    }
+  }
+}
+
+.dropdown-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+  margin-left: 4px;
+  display: none; /* Hide label as user commented it out in HTML */
 }

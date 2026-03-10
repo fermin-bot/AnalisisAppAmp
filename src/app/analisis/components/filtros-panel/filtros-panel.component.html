@@ -20,25 +20,69 @@
       </mat-form-field>
 
       <!-- Text Filters -->
-      <mat-form-field appearance="outline">
-        <mat-label>Cód. Trabajador</mat-label>
-        <input matInput formControlName="par_codtra" placeholder="Ej: T001">
-      </mat-form-field>
+      <div class="custom-dropdown-wrapper">
+        <!-- <label class="dropdown-label">Cód. Trabajador</label> -->
+        <p-select [options]="usuarios" formControlName="par_codtra" optionLabel="nombre" [filter]="true" filterBy="nombre,codigo" [showClear]="true" placeholder="Cód. Trabajador" [style]="{'width':'100%'}">
+          <ng-template pTemplate="selectedItem" let-selectedOption>
+            <div style="display: flex; align-items: center; gap: 8px;" *ngIf="selectedOption">
+              <div>{{ selectedOption.codigo }} - {{ selectedOption.nombre }}</div>
+            </div>
+          </ng-template>
+          <ng-template let-usuario pTemplate="item">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div>{{ usuario.codigo }} - {{ usuario.nombre }}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Cód. Usuario</mat-label>
-        <input matInput formControlName="par_codusu" placeholder="Ej: U001">
-      </mat-form-field>
+      <div class="custom-dropdown-wrapper">
+        <!-- <label class="dropdown-label">Cód. Usuario</label> -->
+        <p-select [options]="usuarios" formControlName="par_codusu" optionLabel="nombre" [filter]="true" filterBy="nombre,codigo" [showClear]="true" placeholder="Cód. Usuario" [style]="{'width':'100%'}">
+          <ng-template pTemplate="selectedItem" let-selectedOption>
+            <div style="display: flex; align-items: center; gap: 8px;" *ngIf="selectedOption">
+              <div>{{ selectedOption.codigo }} - {{ selectedOption.nombre }}</div>
+            </div>
+          </ng-template>
+          <ng-template let-usuario pTemplate="item">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div>{{ usuario.codigo }} - {{ usuario.nombre }}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Cód. Proyecto</mat-label>
-        <input matInput formControlName="par_codpro" placeholder="Ej: P001">
-      </mat-form-field>
+      <div class="custom-dropdown-wrapper">
+        <!-- <label class="dropdown-label">Cód. Proyecto</label> -->
+        <p-select [options]="proyectos" formControlName="par_codpro" optionLabel="nombre" [filter]="true" filterBy="nombre,codigo" [showClear]="true" placeholder="Cód. Proyecto" [style]="{'width':'100%'}">
+          <ng-template pTemplate="selectedItem" let-selectedOption>
+            <div style="display: flex; align-items: center; gap: 8px;" *ngIf="selectedOption">
+              <div>{{ selectedOption.codigo }} - {{ selectedOption.nombre }}</div>
+            </div>
+          </ng-template>
+          <ng-template let-proyecto pTemplate="item">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div>{{ proyecto.codigo }} - {{ proyecto.nombre }}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Cód. Fábrica</mat-label>
-        <input matInput formControlName="par_codfab" placeholder="Ej: F001">
-      </mat-form-field>
+      <div class="custom-dropdown-wrapper">
+        <!-- <label class="dropdown-label">Cód. Fábrica</label> -->
+        <p-select [options]="fabricantes" formControlName="par_codfab" optionLabel="nombre" [filter]="true" filterBy="nombre,codigo" [showClear]="true" placeholder="Cód. Fábrica" [style]="{'width':'100%'}">
+          <ng-template pTemplate="selectedItem" let-selectedOption>
+            <div style="display: flex; align-items: center; gap: 8px;" *ngIf="selectedOption">
+              <div>{{ selectedOption.codigo }} - {{ selectedOption.nombre }}</div>
+            </div>
+          </ng-template>
+          <ng-template let-fabricante pTemplate="item">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div>{{ fabricante.codigo }} - {{ fabricante.nombre }}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
 
       <!-- Select Valid -->
       <mat-form-field appearance="outline">

@@ -4,6 +4,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
 
 import { AppComponent } from './app.component';
 
@@ -26,7 +28,16 @@ const routes: Routes = [
     MatToolbarModule,
     HttpClientModule
   ],
-  providers: [],
+  providers: [
+    providePrimeNG({
+        theme: {
+            preset: Aura,
+            options: {
+                darkModeSelector: false
+            }
+        }
+    })
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
